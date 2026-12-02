@@ -13,7 +13,8 @@ jobs:
     name: Build and analyze
     runs-on: ubuntu-latest
     env:
-      CXX: clang++-18
+      CC: clang-20
+      CXX: clang++-20
     steps:
       - name: Check out code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -28,14 +29,14 @@ jobs:
 
       - name: Build
         run: |
-          cmake -B build -DCMAKE_CXX_COMPILER=clang++ -DCMAKE_BUILD_TYPE=Coverage
-          cmake --build build -j $(nproc)
+          cmake -B build -DCMAKE_BUILD_TYPE=Coverage
+          cmake --build build -j "$(nproc)"
 
       - name: Run tests
         run: ctest --test-dir build --output-on-failure
 
       - name: Generate coverage
-        run: gcovr -f src --exclude-noncode-lines --exclude-throw-branches --exclude-unreachable-branches --sonarqube coverage-sonarqube.xml --lcov coverage-lcov.xml --gcov-executable 'llvm-cov-17 gcov'
+        run: gcovr -f src --exclude-noncode-lines --exclude-throw-branches --exclude-unreachable-branches --sonarqube coverage-sonarqube.xml --lcov coverage-lcov.xml --gcov-executable 'llvm-cov-20 gcov'
 
       - name: Run sonar-scanner
         uses: SonarSource/sonarqube-scan-action@59202af334b4ba7b5db01b701b8e79f8b3bef0f4 # v8

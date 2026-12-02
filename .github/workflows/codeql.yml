@@ -26,7 +26,8 @@ jobs:
           - c-cpp
           - actions
     env:
-      CXX: clang++-18
+      CC: clang-20
+      CXX: clang++-20
     steps:
       - name: Check out code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
