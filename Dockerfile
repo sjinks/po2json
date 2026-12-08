@@ -1,4 +1,4 @@
-FROM --platform=${BUILDPLATFORM} tonistiigi/xx:master@sha256:6ed195e6df5a9d228ae47fd3407c692a8317276d26aee6f2b3d9c9ab8acb9efd AS xx
+FROM --platform=${BUILDPLATFORM} tonistiigi/xx:master@sha256:e11690ff4567ef2df9b5165e7e73b2512992d1f359d90e48edbb2f519f1a1457 AS xx
 
 FROM --platform=${BUILDPLATFORM} alpine:3.25.0@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS build-alpine
 ARG TARGETPLATFORM
